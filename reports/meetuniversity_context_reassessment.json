@@ -1,0 +1,137 @@
+{
+  "change_summary": "Shifting growth focus from Canada/Australia toward Germany/Europe STEM programs & AI visa readiness.",
+  "what_changed_explanation": "MeetUniversity is shifting 60% of its growth focus from the heavily restricted Canada and Australia corridors toward European destinations (specifically Germany, Ireland, and public STEM universities) and scaling AI-assisted visa and blocked-account workflows. Consequently, monitoring sources specific to Canadian permit caps (Source 13) and Australian Genuine Student tests (Source 15) lose primary urgency compared to monitoring European regulatory updates, APS visa processes for Germany, and student finance/blocked-account requirements.",
+  "flagged_count": 2,
+  "archived_count": 0,
+  "new_pending_sources_count": 4,
+  "source_reassessments": [
+    {
+      "source_id": 5,
+      "new_relevance_score": 85,
+      "action": "keep",
+      "reason": "Continues to be vital for tracking education loan and financial planning concerns, especially relevant when students look at European living costs and blocked accounts."
+    },
+    {
+      "source_id": 3,
+      "new_relevance_score": 80,
+      "action": "keep",
+      "reason": "Captures academic and technical queries from high-achieving STEM applicants navigating international admissions."
+    },
+    {
+      "source_id": 6,
+      "new_relevance_score": 75,
+      "action": "keep",
+      "reason": "Provides tech industry perspective on student mobility platforms and AI counseling agents."
+    },
+    {
+      "source_id": 9,
+      "new_relevance_score": 75,
+      "action": "keep",
+      "reason": "Monitors competitor product scaling and loan offerings in India."
+    },
+    {
+      "source_id": 8,
+      "new_relevance_score": 75,
+      "action": "keep",
+      "reason": "Tracks competitor funding, expansion, and student acquisition tactics."
+    },
+    {
+      "source_id": 12,
+      "new_relevance_score": 70,
+      "action": "keep",
+      "reason": "Monitors hybrid program offerings and university tie-ups."
+    },
+    {
+      "source_id": 10,
+      "new_relevance_score": 75,
+      "action": "keep",
+      "reason": "Monitors competitor platform features and user community growth for STEM aspirants."
+    },
+    {
+      "source_id": 15,
+      "new_relevance_score": 45,
+      "action": "flag_low_relevance",
+      "reason": "Australia's Genuine Student test loses primary strategic priority given the company's pivot away from Australia/Canada toward Europe."
+    },
+    {
+      "source_id": 13,
+      "new_relevance_score": 40,
+      "action": "flag_low_relevance",
+      "reason": "Canada study permit caps are less critical now that the company is actively reducing its reliance on the Canada corridor."
+    },
+    {
+      "source_id": 16,
+      "new_relevance_score": 95,
+      "action": "keep",
+      "reason": "Directly supports the new strategic pivot into Germany, Ireland, and European English-taught STEM programs."
+    },
+    {
+      "source_id": 17,
+      "new_relevance_score": 80,
+      "action": "keep",
+      "reason": "Monitors macroeconomic remittance conditions and RBI rules impacting outbound student payments."
+    },
+    {
+      "source_id": 14,
+      "new_relevance_score": 70,
+      "action": "keep",
+      "reason": "Keeps track of UK policy shifts as a fallback Western English-speaking destination."
+    },
+    {
+      "source_id": 7,
+      "new_relevance_score": 75,
+      "action": "keep",
+      "reason": "Monitors market leader IDP's activities."
+    },
+    {
+      "source_id": 2,
+      "new_relevance_score": 75,
+      "action": "keep",
+      "reason": "Provides qualitative feedback on Indian study abroad customer expectations."
+    },
+    {
+      "source_id": 4,
+      "new_relevance_score": 75,
+      "action": "keep",
+      "reason": "Tracks graduate student discussions on admissions and agent experiences."
+    }
+  ],
+  "recommended_new_sources": [
+    {
+      "category": "market",
+      "name": "Germany APS Visa and TU9 University Admission Updates",
+      "url": "https://news.google.com/rss/search?q=Germany%20APS%20certificate%20visa%20TU9%20universities%20india&hl=en&gl=IN&ceid=IN:en",
+      "source_type": "google_news_rss",
+      "reason_for_inclusion": "Directly tracks regulatory changes regarding the Academic Evaluation Centre (APS) mandatory for Indian students applying to Germany, aligning with MeetUniversity's core growth pivot.",
+      "specificity_note": "Focuses specifically on APS certification updates and public university entry requirements.",
+      "credibility_score": 85
+    },
+    {
+      "category": "market",
+      "name": "Germany Blocked Account and Living Cost Regulations",
+      "url": "https://news.google.com/rss/search?q=Germany%20blocked%20account%20Sperrkonto%20requirement%20international%20students&hl=en&gl=DE&ceid=DE:en",
+      "source_type": "google_news_rss",
+      "reason_for_inclusion": "Supports the development of AI-assisted blocked-account readiness workflows by tracking changes to minimum deposit amounts and approved providers.",
+      "specificity_note": "Monitors updates to German financial proof requirements for student visas.",
+      "credibility_score": 80
+    },
+    {
+      "category": "market",
+      "name": "Ireland Critical Skills Employment Permit and Study Visa Trends",
+      "url": "https://news.google.com/rss/search?q=Ireland%20critical%20skills%20employment%20permit%20international%20students&hl=en&gl=IE&ceid=IE:en",
+      "source_type": "google_news_rss",
+      "reason_for_inclusion": "Tracks post-study work and permanent residency pathways in Ireland, which is a key alternative European market for Indian STEM graduates.",
+      "specificity_note": "Focused on Irish immigration and post-study work policy changes.",
+      "credibility_score": 80
+    },
+    {
+      "category": "customers",
+      "name": "Reddit German Universities and Study in Germany Community Feed",
+      "url": "https://news.google.com/rss/search?q=site:reddit.com%2Fr%2Fgermany%20master%20admission%20university%20english&hl=en&gl=US&ceid=US:en",
+      "source_type": "google_news_rss",
+      "reason_for_inclusion": "Captures firsthand student pain points, blocked account challenges, and university shortlisting hurdles for English-taught programs in Germany.",
+      "specificity_note": "Aggregates qualitative discussions from students targeting German public universities.",
+      "credibility_score": 75
+    }
+  ]
+}

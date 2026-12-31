@@ -1,0 +1,41 @@
+{
+  "companies": [
+    {
+      "company": "MeetUniversity",
+      "industry": "EdTech & Education Services",
+      "interview_questions": 10,
+      "competitors": 6,
+      "approved_sources": 21,
+      "total_sources": 25,
+      "intelligence_records": 160,
+      "crawl_runs": 2,
+      "audits": 2,
+      "briefs": 1
+    },
+    {
+      "company": "Linear",
+      "industry": "Software Development & Product Management",
+      "interview_questions": 10,
+      "competitors": 6,
+      "approved_sources": 21,
+      "total_sources": 21,
+      "intelligence_records": 84,
+      "crawl_runs": 1,
+      "audits": 0,
+      "briefs": 1
+    },
+    {
+      "company": "Zerodha",
+      "industry": "Financial Services",
+      "interview_questions": 10,
+      "competitors": 7,
+      "approved_sources": 21,
+      "total_sources": 21,
+      "intelligence_records": 72,
+      "crawl_runs": 1,
+      "audits": 0,
+      "briefs": 1
+    }
+  ],
+  "total_intelligence_records": 316
+}

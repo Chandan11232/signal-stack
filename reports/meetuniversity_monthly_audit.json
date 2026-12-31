@@ -1,0 +1,70 @@
+{
+  "total_sources_audited": 18,
+  "dead_or_blocked_sources": [],
+  "inactive_sources": [
+    {
+      "id": 3,
+      "name": "StackExchange Academia - Study Abroad Admissions Discussions",
+      "url": "https://api.stackexchange.com/2.3/search/advanced?order=desc&sort=creation&q=study%20abroad%20visa%20admission%20process&site=academia&pagesize=6"
+    },
+    {
+      "id": 5,
+      "name": "Student Education Loan and Financial Planning Discussions",
+      "url": "https://api.stackexchange.com/2.3/search/advanced?order=desc&sort=creation&q=education%20loan%20studying%20abroad%20costs&site=money&pagesize=6"
+    },
+    {
+      "id": 6,
+      "name": "Hacker News Discussions on EdTech and Study Abroad Platforms",
+      "url": "https://hn.algolia.com/api/v1/search_by_date?query=study%20abroad%20edtech%20india&tags=story&hitsPerPage=6"
+    },
+    {
+      "id": 7,
+      "name": "IDP India Official Updates and Announcements",
+      "url": "https://news.google.com/rss/search?q=site:idp.com%2Findia%20study%20abroad%20updates&hl=en&gl=IN&ceid=IN:en"
+    }
+  ],
+  "duplicate_sources": [],
+  "declining_relevance_sources": [],
+  "recommended_removals": [
+    {
+      "source_id": 3,
+      "name": "StackExchange Academia - Study Abroad Admissions Discussions",
+      "reason": "Inactive source yielding 0 items; low volume for targeted study abroad counseling trends."
+    },
+    {
+      "source_id": 5,
+      "name": "Student Education Loan and Financial Planning Discussions",
+      "reason": "Inactive source yielding 0 items during the audit period."
+    },
+    {
+      "source_id": 6,
+      "name": "Hacker News Discussions on EdTech and Study Abroad Platforms",
+      "reason": "Inactive source yielding 0 items for specific study abroad and edtech queries."
+    },
+    {
+      "source_id": 7,
+      "name": "IDP India Official Updates and Announcements",
+      "reason": "Inactive source with 0 items returned via Google News RSS query."
+    }
+  ],
+  "recommended_additions": [
+    {
+      "category": "market",
+      "name": "Times of India Education News",
+      "url": "https://news.google.com/rss/search?q=site:timesofindia.indiatimes.com+study+abroad+visa&hl=en&gl=IN&ceid=IN:en",
+      "source_type": "google_news_rss",
+      "reason_for_inclusion": "Crucial for tracking changing visa rules, study abroad trends, and test prep announcements relevant to Indian students looking to study overseas.",
+      "credibility_score": 85
+    },
+    {
+      "category": "competitors",
+      "name": "The Chronicle of Higher Education Global Section",
+      "url": "https://www.chronicle.com/section/Global/58",
+      "source_type": "webpage",
+      "reason_for_inclusion": "Provides high-value intelligence on global university policies, international student enrollment trends, and shifting government regulations affecting study abroad.",
+      "credibility_score": 90
+    }
+  ],
+  "new_pending_added": 2,
+  "summary": "The Signal Stack for MeetUniversity is currently stable with no dead or failing sources, though several inactive API sources yielded zero items and should be pruned. Recent web discovery candidates offer broad news sites, but targeted RSS feeds tracking study abroad policies and international student trends will better serve counseling and admissions needs."
+}
