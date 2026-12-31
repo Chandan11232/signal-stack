@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signal Stack — Live Company Intelligence Radar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg-main: #070b14;
+      --bg-panel: rgba(15, 23, 42, 0.72);
+      --bg-panel-solid: #0f172a;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --accent-1: #6366f1;
+      --accent-2: #06b6d4;
+      --accent-3: #10b981;
+    }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-main);
+      color: #e2e8f0;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(99, 102, 241, 0.16), transparent 38%),
+        radial-gradient(circle at 88% 14%, rgba(6, 182, 212, 0.13), transparent 36%),
+        radial-gradient(circle at 50% 92%, rgba(16, 185, 129, 0.08), transparent 40%);
+      background-attachment: fixed;
+    }
+    h1, h2, h3, .font-display { font-family: "Space Grotesk", sans-serif; }
+    .font-mono-num { font-family: "JetBrains Mono", monospace; }
+
+    /* Glass cards & tactile hover */
+    .glass {
+      background: var(--bg-panel);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.55);
+    }
+    .glass-hover {
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .glass-hover:hover {
+      transform: translateY(-2px);
+      border-color: rgba(99, 102, 241, 0.45);
+      box-shadow: 0 16px 36px -12px rgba(79, 70, 229, 0.28);
+    }
+
+    /* Sidebar nav */
+    .nav-btn {
+      position: relative;
+      transition: all 0.16s ease;
+      border-radius: 10px;
+    }
+    .nav-btn:hover { background: rgba(99, 102, 241, 0.12); color: #fff; }
+    .nav-btn.active {
+      background: linear-gradient(90deg, rgba(99, 102, 241, 0.28), rgba(6, 182, 212, 0.14));
+      color: #ffffff;
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      box-shadow: 0 0 20px rgba(99, 102, 241, 0.22);
+    }
+
+    /* Animated radar sweep */
+    @keyframes radarSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes pulseBlip {
+      0%, 100% { opacity: 0.95; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.35); }
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .radar-sweep { transform-origin: 120px 120px; animation: radarSpin 7s linear infinite; }
+    .blip { transform-box: fill-box; transform-origin: center; animation: pulseBlip 2.4s ease-in-out infinite; }
+    .view-enter { animation: fadeSlideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    /* Pills & buttons */
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 9px; border-radius: 9999px;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.01em;
+    }
+    .btn-glow {
+      background: linear-gradient(135deg, #6366f1 0%, #06b6d4 100%);
+      color: #fff; font-weight: 600;
+      transition: transform 0.14s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .btn-glow:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px -6px rgba(99, 102, 241, 0.65);
+      filter: brightness(1.08);
+    }
+    .btn-glow:active { transform: translateY(0); }
+
+    .input-dark {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      color: #f8fafc;
+      border-radius: 10px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .input-dark:focus {
+      outline: none;
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.22);
+    }
+
+    /* Editorial paper mode for Monday Brief */
+    .brief-paper {
+      background: #f8fafc;
+      color: #0f172a;
+      border-radius: 18px;
+      box-shadow: 0 24px 60px -16px rgba(0, 0, 0, 0.65);
+    }
+    .brief-paper h2 {
+      font-size: 1.18rem; font-weight: 700; color: #0f172a;
+      margin-top: 1.5rem; margin-bottom: 0.65rem;
+      border-bottom: 2px solid #e2e8f0; padding-bottom: 5px;
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    .spinner {
+      border: 2.5px solid rgba(148, 163, 184, 0.25);
+      border-top: 2.5px solid #38bdf8;
+      border-radius: 50%; width: 16px; height: 16px;
+      animation: radarSpin 0.75s linear infinite;
+      display: inline-block;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.22); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.4); }
+
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      aside, header, #status-banner, .no-print { display: none !important; }
+      .brief-paper { box-shadow: none !important; padding: 0 !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex selection:bg-indigo-500/40 selection:text-white">
+
+  <!-- Left Mission Control Rail -->
+  <aside class="w-68 max-w-[272px] shrink-0 bg-slate-950/85 backdrop-blur-xl border-r border-slate-800/80 flex flex-col sticky top-0 h-screen z-20">
+    <!-- Brand -->
+    <div class="p-5 border-b border-slate-800/80">
+      <div class="flex items-center gap-3">
+        <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-cyan-400 p-[1.5px] shadow-lg shadow-indigo-500/25">
+          <div class="w-full h-full rounded-[10px] bg-slate-950 flex items-center justify-center">
+            <svg class="w-5 h-5 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9" opacity="0.35"/>
+              <circle cx="12" cy="12" r="5" opacity="0.65"/>
+              <path d="M12 12 L18 6" stroke-linecap="round"/>
+              <circle cx="12" cy="12" r="1.8" fill="currentColor"/>
+            </svg>
+          </div>
+          <span class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-slate-950 animate-pulse"></span>
+        </div>
+        <div>
+          <div class="font-display font-bold text-white text-base tracking-tight leading-tight">Signal Stack</div>
+          <div class="text-[11px] text-cyan-400/90 font-medium">Intelligence Radar</div>
+        </div>
+      </div>
+
+      <!-- Company Switcher -->
+      <div class="mt-4">
+        <div class="flex items-center justify-between mb-1">
+          <label class="text-[10px] uppercase tracking-widest text-slate-400 font-semibold">Active Target</label>
+          <button onclick="openCommandPalette()" class="text-[10px] font-mono-num px-1.5 py-0.5 rounded bg-slate-800/90 text-slate-400 hover:text-white border border-slate-700/80 transition" title="Quick Command Palette">⌘K</button>
+        </div>
+        <select id="company-switcher" class="w-full input-dark text-xs px-3 py-2 font-medium cursor-pointer">
+          <option value="">Loading...</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="flex-1 p-3 space-y-1 text-[13px] overflow-y-auto" id="sidebar-nav">
+      <button data-view="setup" class="nav-btn active w-full text-left px-3.5 py-2.5 flex items-center justify-between text-slate-300">
+        <span class="flex items-center gap-2.5"><span>🚀</span><span>Company Setup</span></span>
+        <span class="text-[10px] font-mono-num text-slate-500">01</span>
+      </button>
+      <button data-view="profile" class="nav-btn w-full text-left px-3.5 py-2.5 flex items-center justify-between text-slate-300">
+        <span class="flex items-center gap-2.5"><span>🧬</span><span>Intel Profile</span></span>
+        <span class="text-[10px] font-mono-num text-slate-500">02</span>
+      </button>
+      <button data-view="interview" class="nav-btn w-full text-left px-3.5 py-2.5 flex items-center justify-between text-slate-300">
+        <span class="flex items-center gap-2.5"><span>🎙️</span><span>AI Interview</span></span>
+        <span id="nav-badge-iq" class="text-[10px] font-mono-num text-slate-500">03</span>
+      </button>
+      <button data-view="stack" class="nav-btn w-full text-left px-3.5 py-2.5 flex items-center justify-between text-slate-300">
+        <span class="flex items-center gap-2.5"><span>📡</span><span>Signal Stack</span></span>
+        <span id="nav-badge-src" class="text-[10px] font-mono-num text-slate-500">04</span>
+      </button>
+      <button data-view="sources" class="nav-btn w-full text-left px-3.5 py-2.5 flex items-center justify-between text-slate-300">
+        <span class="flex items-center gap-2.5"><span>🛰️</span><span>Source Manager</span></span>
+        <span class="text-[10px] font-mono-num text-slate-500">05</span>
+      </button>
+      <button data-view="feed" class="nav-btn w-full text-left px-3.5 py-2.5 flex items-center justify-between text-slate-300">
+        <span class="flex items-center gap-2.5"><span>⚡</span><span>Signal Feed</span></span>
+        <span id="nav-badge-sig" class="text-[10px] font-mono-num text-slate-500">06</span>
+      </button>
+      <button data-view="brief" class="nav-btn w-full text-left px-3.5 py-2.5 flex items-center justify-between text-slate-300">
+        <span class="flex items-center gap-2.5"><span>📰</span><span>Monday Brief</span></span>
+        <span id="nav-badge-br" class="text-[10px] font-mono-num text-slate-500">07</span>
+      </button>
+      <button data-view="settings" class="nav-btn w-full text-left px-3.5 py-2.5 flex items-center justify-between text-slate-300">
+        <span class="flex items-center gap-2.5"><span>⚙️</span><span>Automation</span></span>
+        <span class="text-[10px] font-mono-num text-slate-500">08</span>
+      </button>
+    </nav>
+
+    <!-- Live Engine Telemetry Footer -->
+    <div class="p-4 border-t border-slate-800/80 text-[11px] text-slate-400 bg-slate-950/60" id="system-status">
+      Connecting to engine...
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 flex flex-col min-w-0">
+    <!-- Top Header Bar -->
+    <header class="bg-slate-950/65 backdrop-blur-xl border-b border-slate-800/80 px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-10">
+      <div class="flex items-center gap-3.5">
+        <div>
+          <h1 id="view-title" class="text-lg font-bold text-white tracking-tight">Company Setup</h1>
+          <p id="view-subtitle" class="text-xs text-slate-400">Configure a company and launch verified initial research.</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button onclick="openCommandPalette()" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700/80 text-xs text-slate-400 hover:text-white hover:border-indigo-500/60 transition">
+          <span>🔍 Jump or run action...</span>
+          <kbd class="font-mono-num text-[10px] bg-slate-800 px-1.5 py-0.5 rounded text-slate-300">⌘K</kbd>
+        </button>
+        <div id="top-actions" class="flex items-center gap-2"></div>
+      </div>
+    </header>
+
+    <!-- Live Status Toast -->
+    <div id="status-banner" class="hidden mx-6 mt-4 px-4 py-3 rounded-xl text-sm flex items-center gap-3 shadow-lg"></div>
+
+    <!-- Dynamic View Container -->
+    <section id="view-container" class="p-6 flex-1 max-w-7xl w-full mx-auto view-enter"></section>
+  </main>
+
+  <!-- Command Palette Modal (Cmd+K) -->
+  <div id="cmd-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-start justify-center pt-24 px-4" onclick="if(event.target===this) closeCommandPalette()">
+    <div class="w-full max-w-lg glass rounded-2xl overflow-hidden border border-indigo-500/40 shadow-2xl">
+      <div class="p-3.5 border-b border-slate-800 flex items-center gap-2.5">
+        <span class="text-cyan-400">⌘</span>
+        <input id="cmd-input" placeholder="Jump to view, switch company, or run action (crawl, brief, audit)..." class="w-full bg-transparent text-sm text-white placeholder-slate-400 focus:outline-none" />
+        <button onclick="closeCommandPalette()" class="text-[11px] font-mono-num px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">ESC</button>
+      </div>
+      <div id="cmd-list" class="max-h-80 overflow-y-auto p-2 space-y-1 text-xs"></div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
